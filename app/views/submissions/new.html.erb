@@ -1,0 +1,21 @@
+<h1>Fill <%= @form.title %></h1>
+
+<%= link_to "← Back to Forms", forms_path, class: "btn btn-secondary mb-3" %>
+
+<%= form_with url: form_submissions_path(@form), local: true do %>
+  <% @form.form_components.each do |component| %>
+    <div class="mb-2">
+      <label><%= component.name %></label>
+      <% case component.kind %>
+      <% when 'text' %>
+        <%= text_field_tag "values[#{component.id}]", nil, class: "form-control" %>
+      <% when 'number' %>
+        <%= number_field_tag "values[#{component.id}]", nil, class: "form-control" %>
+      <% when 'date' %>
+        <%= date_field_tag "values[#{component.id}]", nil, class: "form-control" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= submit_tag "Submit", class: "btn btn-primary mt-3" %>
+<% end %>

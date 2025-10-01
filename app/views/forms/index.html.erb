@@ -1,0 +1,25 @@
+<h1>All Forms</h1>
+
+<%= link_to "Create New Form", new_form_path, class: "btn btn-primary mb-3" %>
+
+<% if @forms.present? %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @forms.each do |form| %>
+        <tr id="form_<%= form.id %>">
+          <td><%= form.title %></td>
+          <td>
+            <%= link_to "Fill", new_form_submission_path(form), class: "btn btn-sm btn-success" %>
+            <%= link_to "Show Submissions", form_submissions_path(form), class: "btn btn-sm btn-success" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

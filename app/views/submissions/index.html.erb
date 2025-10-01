@@ -1,0 +1,26 @@
+<h1>Submissions for <%= @form.title %></h1>
+
+<%= link_to "← Back to Forms", forms_path, class: "btn btn-secondary mb-3" %>
+<%= link_to "Fill Form", new_form_submission_path(@form), class: "btn btn-primary mb-3" %>
+
+<div data-controller="form-submissions" data-form-submissions-form-id="<%= @form.id %>">
+  <div class="mb-3">
+    <label for="field-select">Select Field:</label>
+    <select id="field-select" data-action="change->form-submissions#filter" data-form-submissions-target="fieldSelect">
+      <option value="">-- Select Field --</option>
+      <% @form.form_components.each do |component| %>
+        <option value="<%= component.field_id %>" data-position="<%= component.position %>"><%= component.name %></option>
+      <% end %>
+    </select>
+  </div>
+
+  <table class="table table-bordered" data-form-submissions-target="table">
+    <thead>
+      <tr>
+        <th>Values</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>

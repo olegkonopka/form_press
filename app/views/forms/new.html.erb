@@ -1,0 +1,25 @@
+<h1>Create New Form</h1>
+
+<%= link_to "← Back to Forms", forms_path, class: "btn btn-secondary mb-3" %>
+
+<%= form_with model: @form_object, url: forms_path, local: true, data: { controller: "form-builder" } do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title, name: 'form[title]' %>
+  </div>
+
+  <div>
+    <label>Select field to add:</label>
+    <%= f.select :field_id,
+      options_for_select(new_form_select_options),
+      {}, 
+      data: { form_builder_target: "availableField" }
+    %>
+    <%= text_field_tag :component_name, nil, placeholder: "Field name", data: { form_builder_target: "componentName" } %>
+    <%= button_tag "Add Field", type: "button", data: { action: "click->form-builder#addField" }, class: "btn btn-primary" %>
+  </div>
+
+  <div data-form-builder-target="fieldsContainer"></div>
+
+  <%= f.submit "Create Form" %>
+<% end %>
