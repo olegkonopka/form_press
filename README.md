@@ -38,5 +38,6 @@ git clone <repository_url>
 cd form_press
 bundle install
 rails db:setup
+rails db:migrate
 rails db:seed
 rails server
